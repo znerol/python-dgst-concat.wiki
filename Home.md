@@ -35,4 +35,4 @@ Welcome to the python-dgst-concat wiki!
 
 ## Pitfalls
 
-Note that the script will pickup *any* file which matches a given pattern. Thus when the output is written to a file in the working directory it is recommended to use another extension on the outfile (e.g., `.txt` instead of `.md5`. Otherwise the script might get caught in an endless loop reading from its own output.
+Note that the script will pickup *any* file which matches a given pattern. Thus when the output is written to a file in the working directory it is recommended to use another extension on the outfile (e.g., `.txt` instead of `.md5`). Otherwise the script might get caught in an endless loop reading from its own output.
