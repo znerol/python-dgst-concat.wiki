@@ -29,6 +29,10 @@ Welcome to the python-dgst-concat wiki!
 4. A list of md5 sums gathered from all files with the extension `.md5` should be written to the terminal window after hitting enter.
 5. Repeat the command and add the `--outfile` flag followed by a space with the desired output file name appended. E.g.:
    ```
-   python3 /home/me/Downloads/python-dgst-concat/dgst-concat.py "**/*.md5" --outfile everything.md5
+   python3 /home/me/Downloads/python-dgst-concat/dgst-concat.py "**/*.md5" --outfile everything.txt
    ```
 6. This will result in one file with all md5 sums from all files in the specified directory tree concatenated.
+
+## Pitfalls
+
+Note that the script will pickup *any* file which matches a given pattern. Thus when the output is written to a file in the working directory it is recommended to use another extension on the outfile (e.g., `.txt` instead of `.md5`. Otherwise the script might get caught in an endless loop reading from its own output.
