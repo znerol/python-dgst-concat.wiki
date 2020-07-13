@@ -15,7 +15,7 @@ Welcome to the python-dgst-concat wiki!
    ```
 2. For first test, add the ``--help`` flag and press enter. Then check its output.
 
-## Example: Gather md5 checksums from a directory tree
+## Example 1: Gather md5 checksums from a directory tree
 
 1. Open a terminal window, type `cd` and then spacebar. After that drag&drop the root directory of a filesystem tree containing md5 checksum files into the terminal window. This should look like:
    ```
@@ -33,6 +33,19 @@ Welcome to the python-dgst-concat wiki!
    ```
 6. This will result in one file with all md5 sums from all files in the specified directory tree concatenated.
 
-## Pitfalls
+### Pitfalls
 
 Note that the script will pickup *any* file which matches a given pattern. Thus when the output is written to a file in the working directory it is recommended to use another extension on the outfile (e.g., `.txt` instead of `.md5`). Otherwise the script might get caught in an endless loop reading from its own output.
+
+## Example 2: Recursively walk a filesystem hierarchy and concatenate digest files into one file per directory.
+
+1. Open a terminal window, type `cd` and then spacebar. After that drag&drop the root directory of a filesystem tree containing md5 checksum files into the terminal window. This should look like:
+   ```
+   cd /media/name-of-my-disk
+   ```
+2. Hit enter to change the current directory.
+3. Type `python3` followed by a space, then drag&drop the script file `dgst-concat-dir.py` to the terminal. Hit space again and specify the `--outname` parameter and add the glob pattern ``*.md5``. The command should look like this:
+   ```
+   python3 /home/me/Downloads/python-dgst-concat/dgst-concat-dir.py --outname "cs-md5.md5" "*.md5"
+   ```
+   This command will create a file named "cs-md5.md5" in every directory which contains one or more md5 files concatenating their content.
