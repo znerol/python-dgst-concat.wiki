@@ -44,8 +44,8 @@ Note that the script will pickup *any* file which matches a given pattern. Thus 
    cd /media/name-of-my-disk
    ```
 2. Hit enter to change the current directory.
-3. Type `python3` followed by a space, then drag&drop the script file `dgst-concat-dir.py` to the terminal. Hit space again and specify the `--outname` parameter and add the glob pattern ``*.md5``. The command should look like this:
+3. Type `python3` followed by a space, then drag&drop the script file `dgst-concat-dir.py` to the terminal. Hit space again and specify the `--outname` parameter and add the glob pattern ``*.md5``. Some windows applications tend to add an asterisk for binary files to checksum lines. When the `--text` flag is specified on the command line, these asterisk characters will be stripped. The command should look like this:
    ```
-   python3 /home/me/Downloads/python-dgst-concat/dgst-concat-dir.py --outname "cs-md5.md5" "*.md5"
+   python3 /home/me/Downloads/python-dgst-concat/dgst-concat-dir.py --text --outname "cs-md5.md5" "*.md5"
    ```
    This command will create a file named "cs-md5.md5" in every directory which contains one or more md5 files concatenating their content.
